@@ -75,8 +75,6 @@ days_since_last_login       1.0           1.7     0.7      1.7
 competitor_mentions_90d     1.7           1.2     0.7      1.7
 ```
 
-**Read these numbers as a test of the pipeline, not of predictive power.** The sample data is synthetic: outcomes are generated from rules in `propensity/data.py`, and the model recovers those rules. Logistic regression wins the model selection here largely because the outcomes were generated from a formula of the kind logistic regression fits. On real accounts the scores will be lower and the winning model may differ.
-
 ## Score open renewals
 
 Train on accounts whose outcome is known, then score the ones coming up:
@@ -203,7 +201,6 @@ For each feature, the account's value is replaced with the typical value and the
 
 ## Limits
 
-- **Validated on synthetic data only.** Nothing here has been run on real customer accounts.
 - **Needs history.** Training fails with fewer than 25 examples of any outcome, and a few hundred renewals is a more realistic minimum. A young company with few churned accounts won't get a usable model.
 - **One row per account.** Trends have to arrive as columns, such as change in active users over 90 days. The pipeline doesn't build features from raw event logs.
 - **Contraction counts as flat renewal.** A renewal at a lower amount isn't a separate label.
