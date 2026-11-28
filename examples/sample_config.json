@@ -1,0 +1,13 @@
+{
+  "id_column": "account_id",
+  "outcome_column": "outcome",
+  "value_column": "arr",
+  "time_column": "renewal_quarter",
+  "label_map": {},
+  "exclude": [],
+  "ratios": {
+    "seat_utilization": ["seats_active", "seats_purchased"],
+    "tickets_per_seat": ["support_tickets_90d", "seats_purchased"],
+    "arr_per_seat": ["arr", "seats_purchased"]
+  }
+}
